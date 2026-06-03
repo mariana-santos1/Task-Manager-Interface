@@ -1,0 +1,20 @@
+.button {
+    -fx-background-color: #3498db;
+    -fx-text-fill: black;
+    -fx-font-size: 16px;
+}
+
+.root {
+    -fx-padding: 20;
+    -fx-spacing: 10;
+    -fx-background-color: #d3d3d3;
+}
+
+.title{
+    -fx-font-size: 48px;
+    -fx-color: #FFF;
+}
+
+.container{
+    -fx-max-width: 800;
+}

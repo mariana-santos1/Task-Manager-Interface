@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.TextArea?>
+
+<VBox
+    xmlns:fx="http://javafx.com/fxml"
+    spacing="10"
+    alignment="TOP_CENTER"
+    stylesheets="@estilos.css"
+    fx:controller="taskmanagerproject.TelaCadastroController"
+>
+    
+    <VBox styleClass="container">
+        <Label text="Título da Tarefa:"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <TextField promptText="Título da Tarefa" fx:id="campoTitulo" />
+    </VBox>
+    
+    <VBox styleClass="container">
+        <Label text="Descrição da Tarefa:"/>
+        <TextArea
+            promptText="Digite aqui a descrição da tarefa"
+            prefRowCount="5"
+            wrapText="true"
+            fx:id="campoDescricao"
+        />
+    </VBox>
+    
+    <HBox
+        spacing="10"
+        maxWidth="400"
+        alignment="CENTER">
+
+        <Button fx:id="botaoSalvar" text="Criar Tarefa" onAction="#salvarTask"/>
+
+        <Button
+            text="Cancelar"
+            prefWidth="120"
+            onAction="#cancelar"
+        />
+
+    </HBox>
+      
+</VBox>
