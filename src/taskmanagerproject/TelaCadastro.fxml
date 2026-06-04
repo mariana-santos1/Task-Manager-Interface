@@ -2,49 +2,38 @@
 
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
-<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Region?>
-<?import javafx.scene.control.TextField?>
-<?import javafx.scene.control.CheckBox?>
-<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.BorderPane?>
 
-<VBox
-    xmlns:fx="http://javafx.com/fxml"
-    spacing="10"
-    alignment="TOP_CENTER"
-    stylesheets="@estilos.css"
-    fx:controller="taskmanagerproject.TelaCadastroController"
->
+<VBox alignment="TOP_CENTER" spacing="10" stylesheets="@estilos.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="taskmanagerproject.TelaCadastroController">
     
     <VBox styleClass="container">
-        <Label text="Título da Tarefa:"/>
-        <Region HBox.hgrow="ALWAYS"/>
-        <TextField promptText="Título da Tarefa" fx:id="campoTitulo" />
+        <BorderPane>
+            <left>
+                <Label text="Título da Tarefa:" />
+            </left>
+
+            <right>
+                <Label text="Nota ainda não salva" />
+            </right>
+        </BorderPane>
+
+        <TextField fx:id="campoTitulo" promptText="Título da Tarefa" />
     </VBox>
     
     <VBox styleClass="container">
-        <Label text="Descrição da Tarefa:"/>
-        <TextArea
-            promptText="Digite aqui a descrição da tarefa"
-            prefRowCount="5"
-            wrapText="true"
-            fx:id="campoDescricao"
-        />
+        <Label text="Descrição da Tarefa:" />
+        <TextArea fx:id="campoDescricao" prefRowCount="5" promptText="Digite aqui a descrição da tarefa" wrapText="true" />
     </VBox>
     
-    <HBox
-        spacing="10"
-        maxWidth="400"
-        alignment="CENTER">
+    <HBox alignment="CENTER" maxWidth="400" spacing="10">
 
-        <Button fx:id="botaoSalvar" text="Criar Tarefa" onAction="#salvarTask"/>
-
-        <Button
-            text="Cancelar"
-            prefWidth="120"
-            onAction="#cancelar"
-        />
+        <Button fx:id="botaoSalvar" onAction="#salvarTask" text="Criar Tarefa" />
+        <Button onAction="#cancelar" text="Cancelar" />
 
     </HBox>
       
