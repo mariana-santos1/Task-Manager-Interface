@@ -1,10 +1,13 @@
-package taskmanagerproject;
+package controller;
 
 import java.io.IOException;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
+import app.SceneManager;
+import model.Task;
+import dao.TaskDAO;
 
 public class TelaListagemController {
     @FXML
@@ -12,7 +15,7 @@ public class TelaListagemController {
     
     @FXML
     private void irParaCadastro() throws IOException {
-        SceneManager.changeScene("TelaCadastro.fxml");
+        SceneManager.changeScene("/view/TelaCadastro.fxml");
     }
     
     @FXML
@@ -25,7 +28,7 @@ public class TelaListagemController {
     
     public void adicionarTask(Task task) {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("TaskCard.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/TaskCard.fxml"));
             HBox card = loader.load();
             
             TaskCardController controller = loader.getController();

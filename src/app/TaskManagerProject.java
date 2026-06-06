@@ -1,5 +1,6 @@
-package taskmanagerproject;
+package app;
 
+import dao.DatabaseConnection;
 import java.io.IOException;
 import java.sql.Connection;
 import java.sql.SQLException;
@@ -11,7 +12,7 @@ public class TaskManagerProject extends Application {
     @Override
     public void start(Stage stage) throws IOException {
         SceneManager.setStage(stage);
-        SceneManager.changeScene("TelaListagem.fxml");
+        SceneManager.changeScene("/view/TelaListagem.fxml");
         stage.setTitle("Tela de Listagem");
         stage.show();
     }

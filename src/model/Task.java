@@ -1,4 +1,4 @@
-package taskmanagerproject;
+package model;
 
 public class Task {
     private int id;

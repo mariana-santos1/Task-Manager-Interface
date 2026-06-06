@@ -9,7 +9,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.layout.BorderPane?>
 
-<VBox alignment="TOP_CENTER" spacing="10" stylesheets="@estilos.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="taskmanagerproject.TelaCadastroController">
+<VBox alignment="TOP_CENTER" spacing="10" stylesheets="@../css/estilos.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.TelaCadastroController">
     
     <VBox styleClass="container">
         <BorderPane>

@@ -13,8 +13,8 @@
     xmlns:fx="http://javafx.com/fxml"
     spacing="10"
     alignment="TOP_CENTER"
-    stylesheets="@estilos.css"
-    fx:controller="taskmanagerproject.TelaListagemController"
+    stylesheets="@../css/estilos.css"
+    fx:controller="controller.TelaListagemController"
 >
     <HBox>
         <Label styleClass="title" text="Lista de Tarefas"/>

@@ -1,4 +1,4 @@
-package taskmanagerproject;
+package controller;
 
 import java.io.IOException;
 import java.util.Optional;
@@ -9,6 +9,10 @@ import javafx.scene.control.CheckBox;
 import javafx.scene.control.Label;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
+import app.SceneManager;
+import model.Task;
+import dao.TaskDAO;
+import repository.TaskRepository;
 
 public class TaskCardController {
     @FXML
@@ -60,6 +64,6 @@ public class TaskCardController {
     @FXML
     private void editarTask() throws IOException {
         TaskRepository.taskEmEdicao = task;
-        SceneManager.changeScene("TelaCadastro.fxml");
+        SceneManager.changeScene("/view/TelaCadastro.fxml");
     }
 }

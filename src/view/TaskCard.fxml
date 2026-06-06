@@ -8,7 +8,7 @@
 <?import javafx.scene.control.CheckBox?>
 
 <HBox xmlns:fx="http://javafx.com/fxml"
-    fx:controller="taskmanagerproject.TaskCardController"
+    fx:controller="controller.TaskCardController"
     spacing="10"
     alignment="CENTER_LEFT"
     fx:id="taskCard"

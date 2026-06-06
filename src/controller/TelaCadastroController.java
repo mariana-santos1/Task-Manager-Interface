@@ -1,4 +1,4 @@
-package taskmanagerproject;
+package controller;
 
 import java.io.IOException;
 import javafx.fxml.FXML;
@@ -9,6 +9,11 @@ import javafx.scene.control.TextField;
 import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonType;
 import java.util.Optional;
+import app.SceneManager;
+import model.Task;
+import dao.TaskDAO;
+import repository.TaskRepository;
+import validation.TaskValidator;
 
 public class TelaCadastroController {
     @FXML
@@ -41,9 +46,10 @@ public class TelaCadastroController {
     @FXML
     public void salvarTask() throws IOException {
         
-        if (campoTitulo.getText().isBlank() &&
-            campoDescricao.getText().isBlank()) {
-
+        String titulo = campoTitulo.getText();
+        String descricao = campoDescricao.getText();
+        
+        if (!TaskValidator.isValid(titulo, descricao)) {
             Alert alerta = new Alert(Alert.AlertType.ERROR);
             alerta.setTitle("Erro");
             alerta.setHeaderText("Tarefa vazia");
@@ -53,9 +59,6 @@ public class TelaCadastroController {
             alerta.showAndWait();
             return;
         }
-        
-        String titulo = campoTitulo.getText();
-        String descricao = campoDescricao.getText();
         
         if(TaskRepository.taskEmEdicao == null) {
             Task novaTask = new Task();
@@ -77,14 +80,16 @@ public class TelaCadastroController {
             TaskRepository.taskEmEdicao = null;
         }
         
-        SceneManager.changeScene("TelaListagem.fxml");
+        SceneManager.changeScene("/view/TelaListagem.fxml");
     }
     
     @FXML
     private void cancelar() throws IOException {
-        if (campoTitulo.getText().isBlank() && campoDescricao.getText().isBlank()) {
+        if (!TaskValidator.isValid(
+            campoTitulo.getText(),
+            campoDescricao.getText())) {
 
-            SceneManager.changeScene("TelaListagem.fxml");
+            SceneManager.changeScene("/view/TelaListagem.fxml");
             return;
         }
 
@@ -97,7 +102,7 @@ public class TelaCadastroController {
 
         if (resultado.isPresent() && resultado.get() == ButtonType.OK) {
             TaskRepository.taskEmEdicao = null;
-            SceneManager.changeScene("TelaListagem.fxml");
+            SceneManager.changeScene("/view/TelaListagem.fxml");
         }
     }
 }

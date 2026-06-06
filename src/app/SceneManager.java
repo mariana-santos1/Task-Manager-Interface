@@ -1,4 +1,4 @@
-package taskmanagerproject;
+package app;
 
 import java.io.IOException;
 import javafx.fxml.FXMLLoader;

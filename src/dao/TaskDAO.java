@@ -1,8 +1,9 @@
-package taskmanagerproject;
+package dao;
 
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
+import model.Task;
 
 public class TaskDAO {
     public static void salvar(Task task){
