@@ -18,7 +18,7 @@
             </left>
 
             <right>
-                <Label text="Nota ainda não salva" />
+                <Label fx:id="labelSalvarNota" text="Nota ainda não salva" />
             </right>
         </BorderPane>
 
@@ -27,7 +27,7 @@
     
     <VBox styleClass="container">
         <Label text="Descrição da Tarefa:" />
-        <TextArea fx:id="campoDescricao" prefRowCount="5" promptText="Digite aqui a descrição da tarefa" wrapText="true" />
+        <TextArea fx:id="campoDescricao" prefRowCount="30" promptText="Digite aqui a descrição da tarefa" wrapText="true" />
     </VBox>
     
     <HBox alignment="CENTER" maxWidth="400" spacing="10">
